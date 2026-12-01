@@ -16,7 +16,7 @@ export default defineConfig(({ mode, command }) => ({
   plugins: [mode !== 'offline' && websitePublic(builtAt), offlineData(mode === 'offline', command === 'build' && mode === 'offline' ? process.env.LB_OFFLINE_BOOKS : undefined)],
   build: { target, copyPublicDir: false },
   ...(mode === 'offline' && {
-    base: './',
+    base: '/wljnj/',
     publicDir: false,
     build: { target, outDir: 'dist-offline', emptyOutDir: true, assetsInlineLimit: () => true, modulePreload: false, chunkSizeWarningLimit: 20000, rolldownOptions: { output: { codeSplitting: false } } },          // 一个文件：双击打开的网页不能再去加载别的模块文件
   }),
