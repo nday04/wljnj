@@ -57,7 +57,7 @@ export async function bootHome(stage, { enterBook = null, enterWorld = null } = 
   }
   document.body.classList.add('home');
   stage.enableTilt();          // 手机：跟着手机的倾斜轻轻转一点
-  document.title = '活页课本';
+  document.title = '初中物理交互式活页课本';
   const books = bookList().filter((b) => Object.keys(getBook(b.id).lessons).length);     // 还没有做好活页的书先不上桌
   const manifests = Object.fromEntries(await Promise.all(books.map(async (b) => [b.id, await getManifest(b.id)])));
   // 有没有书页图片（只在开发时用；线上只放封面，缓存里留着的旧图也不用）：没有的话，活页总览里的缩略图只写图号
